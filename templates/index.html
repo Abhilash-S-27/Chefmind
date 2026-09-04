@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Food & Recipe Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>🍳 AI Food & Recipe Assistant</h1>
+            <p class="subtitle">
+                Enter the ingredients you have, your dietary preference, and cuisine.
+                The AI will create a recipe for you.
+            </p>
+
+            <form method="POST">
+                <label for="ingredients">Available Ingredients</label>
+                <textarea
+                    id="ingredients"
+                    name="ingredients"
+                    placeholder="Example: Tomato, Onion, Rice, Carrot, Peas"
+                    required
+                ></textarea>
+
+                <label for="diet">Dietary Preference</label>
+                <select id="diet" name="diet" required>
+                    <option value="">Select diet</option>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                    <option value="Vegan">Vegan</option>
+                </select>
+
+                <label for="cuisine">Cuisine</label>
+                <input
+                    id="cuisine"
+                    name="cuisine"
+                    type="text"
+                    placeholder="Example: Indian"
+                    required
+                >
+
+                <button type="submit">Generate Recipe</button>
+            </form>
+        </section>
+
+        {% if error %}
+        <section class="result error">
+            <h2>Error</h2>
+            <p>{{ error }}</p>
+        </section>
+        {% endif %}
+
+        {% if recipe %}
+        <section class="result">
+            <h2>🍽️ Generated Recipe</h2>
+            <div class="recipe">{{ recipe }}</div>
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
