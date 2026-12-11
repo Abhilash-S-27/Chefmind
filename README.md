@@ -1,74 +1,147 @@
-# AI Food & Recipe Assistant
+# 🤖 Groq-Agent | AI Research Assistant
 
-A beginner-friendly web application that uses Python, Flask, and the Groq API to generate recipes from ingredients available at home.
+An intelligent AI-powered research assistant built using **Python, Groq LLM, and LangChain**. It can search the web, retrieve information from Wikipedia, answer research questions, and save research results into files.
 
-## Features
+## ✨ Features
 
-- Accepts available ingredients
-- Accepts dietary preference
-- Accepts cuisine type
-- Generates a recipe with an LLM
-- Shows ingredients used and missing ingredients
-- Provides preparation and cooking time
-- Provides cooking steps
-- Provides approximate nutrition information
-- Provides serving suggestions
+- 🧠 **AI-Powered Research:** Uses Groq LLM (`openai/gpt-oss-20b`) to understand and answer user queries.
+- 🌐 **Web Search:** Retrieves information using DuckDuckGo.
+- 📚 **Wikipedia Search:** Finds factual and encyclopedic information.
+- 🛠️ **AI Tool Calling:** Automatically selects the appropriate tools based on user queries.
+- 💬 **Chat History:** Maintains conversation context across queries.
+- 📄 **Save Research:** Exports research results into text files.
+- 📊 **Structured Responses:** Generates organized JSON responses using Pydantic.
+- 🖥️ **Web Interface:** Provides an interactive interface using Flask.
+- ⚡ **Live Progress Streaming:** Displays AI thinking and tool execution progress using Server-Sent Events (SSE).
+- ⌨️ **Terminal Interface:** Supports research directly through the command line.
 
-## Technologies
+## 🛠️ Tech Stack
 
-- Python
-- Flask
-- Groq API
-- HTML
-- CSS
-- Gunicorn
-- Render (for deployment)
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Groq API | Large Language Model |
+| LangChain | AI agent and tool integration |
+| Flask | Web application |
+| Pydantic | Structured output validation |
+| Wikipedia | Knowledge retrieval |
+| DuckDuckGo | Web searching |
+| HTML, CSS, JavaScript | Frontend interface |
 
-## Local Setup
+## 📂 Project Structure
 
-### 1. Install dependencies
+```text
+Groq-Agent/
+│
+├── templates/
+│   └── index.html
+│
+├── app.py
+├── main.py
+├── tools.py
+├── test_api.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Abhilash-S-27/Groq-Agent.git
+```
+
+**2. Navigate to the project**
+
+```bash
+cd Groq-Agent
+```
+
+**3. Install the dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Set your Groq API key
+**4. Configure your Groq API key**
 
-Windows PowerShell:
+Create a `.env` file in the root directory.
 
-```powershell
-$env:GROQ_API_KEY="YOUR_GROQ_API_KEY"
+```env
+GROQ_API_KEY=your_groq_api_key
 ```
 
-Windows Command Prompt:
+Get your API key from:
 
-```cmd
-set GROQ_API_KEY=YOUR_GROQ_API_KEY
+https://console.groq.com/
+
+## 🚀 Run the Project
+
+### Option 1: Terminal-based AI Agent
+
+```bash
+python main.py
 ```
 
-Do not commit your API key to GitHub.
-
-### 3. Run locally
+### Option 2: Flask Web Application
 
 ```bash
 python app.py
 ```
 
-Open:
+Open your browser and visit:
 
-http://127.0.0.1:5000
+http://localhost:5000
 
-## Render Deployment
+## 🔍 Available Research Tools
 
-1. Push this project to a GitHub repository.
-2. Create a Web Service on Render.
-3. Connect the GitHub repository.
-4. Render can use `render.yaml`, or set:
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `gunicorn app:app`
-5. In Render Environment Variables, add:
-   - Key: `GROQ_API_KEY`
-   - Value: your Groq API key
-6. Deploy.
+**1. Wikipedia Search**
 
-The API key must be stored as a Render environment variable, not inside the source code.
+Searches Wikipedia and retrieves summaries for factual information.
+
+**2. Web Search**
+
+Uses DuckDuckGo to retrieve information about current events and other topics.
+
+**3. Save Research**
+
+Saves research content into text files when requested.
+
+**4. Date and Time**
+
+Provides date and time information when relevant.
+
+## 🔄 Working Process
+
+1. User enters a research question.
+2. Groq LLM processes the query.
+3. LangChain agent decides which tools are required.
+4. The agent searches Wikipedia or the web.
+5. Retrieved information is processed by the LLM.
+6. A structured research response is generated.
+7. Results are displayed in the terminal or web interface.
+8. Users can request their research to be saved.
+
+## 🔐 Environment Variables
+
+Keep your API key secure.
+
+- Never upload your `.env` file to GitHub.
+- Add `.env` to `.gitignore`.
+- Never expose your Groq API key publicly.
+
+## 👨‍💻 Author
+
+**Abhilash S**
+
+GitHub: https://github.com/Abhilash-S-27
+
+## ⭐ Support
+
+If you find this project useful, consider giving it a star!
+
+---
+
+**Built with Python, Groq and LangChain ❤️**
