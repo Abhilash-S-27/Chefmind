@@ -1,73 +1,89 @@
-# 🤖 Groq-Agent | AI Research Assistant
+# 🍳 ChefMind – AI-Powered Recipe Generator
 
-An intelligent AI-powered research assistant built using **Python, Groq LLM, and LangChain**. It can search the web, retrieve information from Wikipedia, answer research questions, and save research results into files.
+**ChefMind** is an AI-powered recipe generation web application that helps users create delicious recipes using the ingredients they already have.
+
+Powered by the Groq AI API, ChefMind generates personalized recipes based on available ingredients, dietary preferences, and cuisine choices.
 
 ## ✨ Features
 
-- 🧠 **AI-Powered Research:** Uses Groq LLM (`openai/gpt-oss-20b`) to understand and answer user queries.
-- 🌐 **Web Search:** Retrieves information using DuckDuckGo.
-- 📚 **Wikipedia Search:** Finds factual and encyclopedic information.
-- 🛠️ **AI Tool Calling:** Automatically selects the appropriate tools based on user queries.
-- 💬 **Chat History:** Maintains conversation context across queries.
-- 📄 **Save Research:** Exports research results into text files.
-- 📊 **Structured Responses:** Generates organized JSON responses using Pydantic.
-- 🖥️ **Web Interface:** Provides an interactive interface using Flask.
-- ⚡ **Live Progress Streaming:** Displays AI thinking and tool execution progress using Server-Sent Events (SSE).
-- ⌨️ **Terminal Interface:** Supports research directly through the command line.
+- 🤖 **AI Recipe Generation** – Generates recipes using artificial intelligence.
+- 🥕 **Ingredient-Based Recipes** – Suggests recipes using available ingredients.
+- 🥗 **Dietary Preferences** – Supports different dietary requirements.
+- 🌎 **Multiple Cuisines** – Generates recipes based on selected cuisines.
+- 📝 **Step-by-Step Instructions** – Provides easy-to-follow cooking instructions.
+- ⏱️ **Cooking Time** – Displays preparation and cooking time.
+- 🛒 **Missing Ingredients** – Identifies additional ingredients required.
+- 📊 **Nutrition Summary** – Provides approximate nutritional information.
+- 💻 **Simple Web Interface** – Easy-to-use interface built with Flask.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Core programming language |
-| Groq API | Large Language Model |
-| LangChain | AI agent and tool integration |
-| Flask | Web application |
-| Pydantic | Structured output validation |
-| Wikipedia | Knowledge retrieval |
-| DuckDuckGo | Web searching |
-| HTML, CSS, JavaScript | Frontend interface |
+| Python | Backend programming |
+| Flask | Web framework |
+| Groq API | AI-powered recipe generation |
+| GPT-OSS-20B | Language model |
+| HTML | Webpage structure |
+| CSS | Styling and design |
+| JavaScript | Frontend interactions |
+| Gunicorn | Production server |
 
 ## 📂 Project Structure
 
 ```text
-Groq-Agent/
+Chefmind/
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
 │
 ├── templates/
 │   └── index.html
 │
 ├── app.py
-├── main.py
-├── tools.py
-├── test_api.py
 ├── requirements.txt
+├── render.yaml
 ├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation
+## ⚙️ Installation and Setup
 
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/Abhilash-S-27/Groq-Agent.git
-```
-
-**2. Navigate to the project**
+### 1. Clone the repository
 
 ```bash
-cd Groq-Agent
+git clone https://github.com/Abhilash-S-27/Chefmind.git
 ```
 
-**3. Install the dependencies**
+### 2. Navigate to the project folder
+
+```bash
+cd Chefmind
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Configure your Groq API key**
+### 5. Configure the Groq API Key
 
-Create a `.env` file in the root directory.
+Create a `.env` file or configure the environment variable in your terminal.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
@@ -77,15 +93,13 @@ Get your API key from:
 
 https://console.groq.com/
 
-## 🚀 Run the Project
+On Windows PowerShell, you can set it using:
 
-### Option 1: Terminal-based AI Agent
-
-```bash
-python main.py
+```powershell
+$env:GROQ_API_KEY="your_api_key"
 ```
 
-### Option 2: Flask Web Application
+### 6. Run the application
 
 ```bash
 python app.py
@@ -93,44 +107,50 @@ python app.py
 
 Open your browser and visit:
 
+```text
 http://localhost:5000
+```
 
-## 🔍 Available Research Tools
+## 🔄 How It Works
 
-**1. Wikipedia Search**
+1. User opens the ChefMind web application.
+2. User enters available ingredients.
+3. User selects dietary preferences.
+4. User chooses a cuisine.
+5. Flask receives the submitted information.
+6. The Groq API processes the recipe-generation prompt.
+7. The AI generates a personalized recipe.
+8. The generated recipe is displayed on the webpage.
 
-Searches Wikipedia and retrieves summaries for factual information.
+## 🍽️ Recipe Output
 
-**2. Web Search**
+ChefMind generates the following information:
 
-Uses DuckDuckGo to retrieve information about current events and other topics.
+- Recipe Name
+- Ingredients Used
+- Missing Ingredients
+- Preparation Time
+- Cooking Time
+- Step-by-Step Cooking Instructions
+- Approximate Nutrition Summary
+- Serving Suggestions
 
-**3. Save Research**
+## 🔐 Security
 
-Saves research content into text files when requested.
-
-**4. Date and Time**
-
-Provides date and time information when relevant.
-
-## 🔄 Working Process
-
-1. User enters a research question.
-2. Groq LLM processes the query.
-3. LangChain agent decides which tools are required.
-4. The agent searches Wikipedia or the web.
-5. Retrieved information is processed by the LLM.
-6. A structured research response is generated.
-7. Results are displayed in the terminal or web interface.
-8. Users can request their research to be saved.
-
-## 🔐 Environment Variables
-
-Keep your API key secure.
-
+- Keep your Groq API key private.
 - Never upload your `.env` file to GitHub.
+- Use environment variables to manage API credentials.
 - Add `.env` to `.gitignore`.
-- Never expose your Groq API key publicly.
+
+## 🚀 Future Improvements
+
+- User registration and login.
+- Save and manage favorite recipes.
+- Recipe image generation.
+- Calorie and nutrition tracking.
+- Voice-based ingredient input.
+- Personalized meal planning.
+- Download recipes as PDF.
 
 ## 👨‍💻 Author
 
@@ -140,8 +160,8 @@ GitHub: https://github.com/Abhilash-S-27
 
 ## ⭐ Support
 
-If you find this project useful, consider giving it a star!
+If you find ChefMind useful, consider giving this repository a ⭐ on GitHub!
 
 ---
 
-**Built with Python, Groq and LangChain ❤️**
+**Built with ❤️ using Python, Flask and Groq AI.**
